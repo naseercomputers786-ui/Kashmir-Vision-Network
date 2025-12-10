@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Network Expert Kashmir — Networking & CCTV</title>
+  <meta name="description" content="Network Expert Kashmir — TCP/IP, Routers (Cisco, Mikrotik, D-Link), Switches, LAN/WAN, CCTV installation (D-Link, Hikvision, Honeywell). Contact: +91 70065 55840" />
+  <link rel="icon" href="data:,">
+  <style>
+    :root{
+      --bg:#050507;
+      --card:#0e0e10;
+      --muted:#bfc2c6;
+      --accent:#00b4d8;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+      --maxw:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#030304 0%, var(--bg) 100%);
+      color:#fff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:24px;
+    }
+    .container{max-width:var(--maxw);margin:0 auto;}
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:28px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#0ea5a3);
+      display:flex;align-items:center;justify-content:center;font-weight:700;color:#011;
+      box-shadow:0 6px 18px rgba(0,0,0,0.6);
+      font-size:20px;
+    }
+    nav{display:flex;gap:16px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+    .cta{
+      background:var(--accent);
+      color:#001;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      font-size:14px;
+    }
+
+    /* Hero */
+    .hero{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      border-radius:var(--radius);
+      padding:28px;
+      box-shadow:0 10px 30px rgba(3,3,5,0.6);
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:20px;
+      align-items:center;
+      margin-bottom:24px;
+    }
+    .hero h1{
+      margin:0;font-size:28px;
+      letter-spacing:0.2px;
+    }
+    .hero p{color:var(--muted);margin-top:8px;margin-bottom:16px}
+    .quick{
+      display:flex;flex-wrap:wrap;gap:10px;
+    }
+    .chip{
+      background:var(--glass);
+      padding:10px 12px;border-radius:999px;font-weight:600;color:var(--muted);
+      display:inline-flex;align-items:center;gap:8px;font-size:14px;
+    }
+
+    /* Info Card */
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+      padding:18px;border-radius:12px;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .contact-list{display:flex;flex-direction:column;gap:12px}
+    .contact-item{display:flex;gap:12px;align-items:center}
+    .contact-item strong{display:block;font-size:14px}
+    .map-btn{
+      display:inline-block;margin-top:8px;padding:10px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);text-decoration:none;font-weight:700;font-size:14px;
+    }
+
+    /* Services */
+    .section{margin-bottom:22px}
+    .grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+    }
+    .service{
+      background:var(--card);
+      padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);
+      min-height:120px;
+    }
+    .service h3{margin:0 0 8px 0;font-size:16px}
+    .service p{margin:0;color:var(--muted);font-size:13px}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .gallery img{width:100%;height:110px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Contact form */
+    form{display:grid;gap:10px}
+    input,textarea{
+      background:rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.04);
+      padding:12px;border-radius:10px;color:#fff;font-size:14px;
+    }
+    .btn-send{
+      background:var(--accent);color:#001;padding:12px 14px;border-radius:10px;border:none;font-weight:800;cursor:pointer;
+    }
+
+    footer{
+      margin-top:28px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+      font-size:13px;
+    }
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:600px){
+      header{flex-direction:column;align-items:flex-start;gap:14px}
+      .grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .hero h1{font-size:22px}
+    }
+
+    /* small helper */
+    .muted{color:var(--muted);font-size:13px}
+    .small{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">NEK</div>
+        <div>
+          <div style="font-weight:800">Network Expert Kashmir</div>
+          <div class="small">CCTV • Networking • Routing • Wi-Fi</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="tel:+917006555840">Call: +91 70065 55840</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero card" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">We design, install & service Networking and CCTV systems</h1>
+          <p>Specialised in TCP/IP, Routers (Cisco, Mikrotik, D-Link), Switches (Cisco, D-Link, HP), LAN/WAN and CCTV (D-Link, Hikvision, Honeywell). Serving Kawoosa Khalisa, Narbal and nearby areas.</p>
+
+          <div class="quick" aria-hidden="false">
+            <div class="chip">On-site Support</div>
+            <div class="chip">CCTV Installations</div>
+            <div class="chip">Router & Wi-Fi Setup</div>
+            <div class="chip">GST Active</div>
+          </div>
+
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="cta" href="tel:+917006555840">Call Now</a>
+            <a class="map-btn" href="https://maps.app.goo.gl/6LkpUWdxMEmKEPRH8?g_st=ipc" target="_blank" rel="noopener">Open on Google Maps</a>
+            <a class="map-btn" href="mailto:networkexpertkashmir@gmail.com">Email Us</a>
+          </div>
+        </div>
+
+        <aside class="card" aria-label="contact details">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div style="font-weight:800">Naseer Ahmad</div>
+            <div class="small">Owner / Technician</div>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-item">
+              <div style="width:36px;height:36;border-radius:8px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center;font-weight:800">📞</div>
+              <div>
+                <strong>+91 70065 55840</strong>
+                <div class="small">Call or WhatsApp</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div style="width:36px;height:36;border-radius:8px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center">📧</div>
+              <div>
+                <strong>networkexpertkashmir@gmail.com</strong>
+                <div class="small">Alternate: kashmirvisionnetworks@gmail.com</div>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div style="width:36px;height:36;border-radius:8px;background:rgba(255,255,255,0.02);display:flex;align-items:center;justify-content:center">📍</div>
+              <div>
+                <strong>Kawoosa Khalisa, Narbal</strong>
+                <div class="small">Gulmarg Road, Jammu & Kashmir</div>
+              </div>
+            </div>
+
+            <a class="map-btn" href="https://maps.app.goo.gl/6LkpUWdxMEmKEPRH8?g_st=ipc" target="_blank" rel="noopener">View Location</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="services" class="section">
+        <h2 style="margin:6px 0 12px 0">Our Services</h2>
+        <div class="grid">
+          <div class="service">
+            <h3>Network Design & Setup</h3>
+            <p>LAN / WAN planning, structured cabling, switches, VLANs, subnetting and long-term maintenance.</p>
+          </div>
+
+          <div class="service">
+            <h3>Router Configuration</h3>
+            <p>Cisco, Mikrotik, D-Link routers — routing, firewall rules, VPN tunnels, bandwidth shaping and redundancy.</p>
+          </div>
+
+          <div class="service">
+            <h3>Wi-Fi Deployment</h3>
+            <p>Site survey, access point placement, captive portals, mesh & coverage optimization for homes and offices.</p>
+          </div>
+
+          <div class="service">
+            <h3>CCTV Systems</h3>
+            <p>Installation and configuration of D-Link, Hikvision, Honeywell cameras, NVR setup, remote viewing and alerts.</p>
+          </div>
+
+          <div class="service">
+            <h3>Troubleshooting & Support</h3>
+            <p>On-site and remote troubleshooting, ISP coordination, uptime improvement and regular maintenance contracts.</p>
+          </div>
+
+          <div class="service">
+            <h3>Small Business IT</h3>
+            <p>POE switches, access control basics, inventory recommendations, and quick, cost-effective deployments.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" class="section">
+        <h2 style="margin:6px 0 12px 0">Gallery (sample)</h2>
+        <div class="gallery" aria-label="project images">
+          <img src="https://via.placeholder.com/400x250?text=CCTV+Install+1" alt="CCTV install 1">
+          <img src="https://via.placeholder.com/400x250?text=Router+Setup" alt="Router setup">
+          <img src="https://via.placeholder.com/400x250?text=LAN+Cabling" alt="LAN cabling">
+          <img src="https://via.placeholder.com/400x250?text=WiFi+Site+Survey" alt="WiFi site survey">
+        </div>
+        <div class="small" style="margin-top:10px">Replace placeholders with your project photos (recommended size ~1200×800).</div>
+      </section>
+
+      <section id="contact" class="section card">
+        <h2 style="margin:0 0 8px 0">Get a Quote or Book a Visit</h2>
+        <p class="muted" style="margin-top:6px">Prefer a quick call? Use <strong>+91 70065 55840</strong> or send an email.</p>
+
+        <form onsubmit="handleSubmit(event)">
+          <input type="text" id="name" placeholder="Your name" required>
+          <input type="email" id="email" placeholder="Your email" required>
+          <input type="tel" id="phone" placeholder="Phone (optional)">
+          <textarea id="message" rows="4" placeholder="Describe the work / query" required></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button type="submit" class="btn-send">Send via Email</button>
+            <a class="map-btn" href="tel:+917006555840">Call +91 70065 55840</a>
+          </div>
+        </form>
+
+        <script>
+          function handleSubmit(e){
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim() || 'No name';
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const subject = encodeURIComponent('Website enquiry from ' + name);
+            const body = encodeURIComponent(
+              'Name: ' + name + '\\n' +
+              'Email: ' + email + '\\n' +
+              (phone ? ('Phone: ' + phone + '\\n') : '') +
+              '\\nMessage:\\n' + message
+            );
+
+            // opens the user's mail client with prefilled email
+            const mailto = 'mailto:networkexpertkashmir@gmail.com' + '?subject=' + subject + '&body=' + body;
+            window.location.href = mailto;
+
+            // Optionally also open a WhatsApp link (commented out)
+            // window.open('https://wa.me/917006555840?text=' + encodeURIComponent('Hello, I found you on the website and want a quote.'), '_blank');
+          }
+        </script>
+      </section>
+
+      <footer>
+        <div>
+          <strong>Network Expert Kashmir</strong> — Owner: Naseer Ahmad
+          <div class="small">Kawoosa Khalisa, Narbal • GST active (filing nil returns while shop registration pending)</div>
+        </div>
+
+        <div style="text-align:right">
+          <div class="small">Email: networkexpertkashmir@gmail.com</div>
+          <div class="small">Phone: +91 70065 55840</div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>
